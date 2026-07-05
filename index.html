@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E23E6B">
+<meta name="description" content="Cotty — high-protein flavoured cottage cheese, made fresh across the GTA. Private preview.">
+<title>Cotty — Cottage Cheese, But Crave-Worthy</title>
+
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --milk:      #FAF5EB;
+    --milk-2:    #F3EADA;
+    --milk-3:    #ECE0CC;
+    --ink:       #241820;
+    --ink-soft:  #6A5760;
+    --berry:     #E23E6B;
+    --berry-deep:#B4274F;
+    --honey:     #F0A24E;
+    --grape:     #3E2038;
+    --grape-ink: #F7ECE1;
+    --grape-soft:#C9AFC0;
+    --leaf:      #7FA046;
+    --line:      rgba(36,24,32,0.12);
+    --line-2:    rgba(36,24,32,0.07);
+    --card:      #FFFFFF;
+    --shadow:    28px 40px 80px -40px rgba(62,32,56,0.45);
+    --shadow-sm: 0 2px 8px -2px rgba(62,32,56,0.18);
+    --radius:    26px;
+    --radius-sm: 16px;
+    --maxw:      1180px;
+    --curd:      rgba(255,255,255,0.9);
+
+    --display: "ui-rounded", "SF Pro Rounded", -apple-system, "Segoe UI",
+               "Segoe UI Variable Display", system-ui, "Helvetica Neue", sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --milk:      #180F15;
+      --milk-2:    #221420;
+      --milk-3:    #2C1B29;
+      --ink:       #F7ECE1;
+      --ink-soft:  #B79FAD;
+      --berry:     #FF5C86;
+      --berry-deep:#FF87A4;
+      --honey:     #F6B871;
+      --grape:     #2A1225;
+      --grape-ink: #F7ECE1;
+      --grape-soft:#C9AFC0;
+      --leaf:      #A6C86A;
+      --line:      rgba(247,236,225,0.14);
+      --line-2:    rgba(247,236,225,0.08);
+      --card:      #251627;
+      --shadow:    28px 40px 90px -40px rgba(0,0,0,0.7);
+      --shadow-sm: 0 2px 10px -2px rgba(0,0,0,0.55);
+      --curd:      rgba(255,247,240,0.92);
+    }
+  }
+  /* explicit toggle wins in both directions */
+  :root[data-theme="light"] {
+    --milk:#FAF5EB; --milk-2:#F3EADA; --milk-3:#ECE0CC; --ink:#241820; --ink-soft:#6A5760;
+    --berry:#E23E6B; --berry-deep:#B4274F; --honey:#F0A24E; --grape:#3E2038; --grape-soft:#C9AFC0;
+    --leaf:#7FA046; --line:rgba(36,24,32,0.12); --line-2:rgba(36,24,32,0.07); --card:#FFFFFF;
+    --shadow:28px 40px 80px -40px rgba(62,32,56,0.45); --shadow-sm:0 2px 8px -2px rgba(62,32,56,0.18);
+    --curd:rgba(255,255,255,0.9);
+  }
+  :root[data-theme="dark"] {
+    --milk:#180F15; --milk-2:#221420; --milk-3:#2C1B29; --ink:#F7ECE1; --ink-soft:#B79FAD;
+    --berry:#FF5C86; --berry-deep:#FF87A4; --honey:#F6B871; --grape:#2A1225; --grape-soft:#C9AFC0;
+    --leaf:#A6C86A; --line:rgba(247,236,225,0.14); --line-2:rgba(247,236,225,0.08); --card:#251627;
+    --shadow:28px 40px 90px -40px rgba(0,0,0,0.7); --shadow-sm:0 2px 10px -2px rgba(0,0,0,0.55);
+    --curd:rgba(255,247,240,0.92);
+  }
+
+  /* ============ BASE ============ */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    background: var(--milk);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .display { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+  ::selection { background: var(--berry); color: #fff; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    font-family: var(--display); font-weight: 700; font-size: 0.82rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--berry);
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .eyebrow::before { content:""; width: 22px; height: 2px; border-radius: 2px; background: var(--berry); }
+
+  .btn {
+    font-family: var(--display); font-weight: 700; font-size: 1rem;
+    border: none; cursor: pointer; border-radius: 100px;
+    padding: 15px 28px; display: inline-flex; align-items: center; gap: 10px;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    text-align: center; white-space: nowrap;
+  }
+  .btn-primary { background: var(--berry); color: #fff; box-shadow: 0 10px 24px -10px var(--berry); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px var(--berry); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn-dark { background: var(--ink); color: var(--milk); }
+  .btn-dark:hover { transform: translateY(-2px); }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, .icon-btn:focus-visible {
+    outline: 3px solid var(--berry); outline-offset: 3px;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: saturate(1.4) blur(14px);
+    background: color-mix(in srgb, var(--milk) 82%, transparent);
+    border-bottom: 1px solid var(--line-2);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 50%; position: relative; flex: none;
+    background: radial-gradient(circle at 32% 30%, #fff 0 18%, transparent 19%),
+               radial-gradient(circle at 66% 42%, #fff 0 14%, transparent 15%),
+               radial-gradient(circle at 44% 68%, #fff 0 16%, transparent 17%),
+               var(--berry);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,0.06); }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a { font-family: var(--display); font-weight: 600; font-size: 0.98rem; color: var(--ink-soft); transition: color .15s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: border-color .15s, transform .15s; }
+  .icon-btn:hover { border-color: var(--ink); }
+  .icon-btn svg { width: 19px; height: 19px; }
+  .theme-moon { display: none; }
+  :root[data-theme="dark"] .theme-sun { display: none; }
+  :root[data-theme="dark"] .theme-moon { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-sun { display: none; }
+    :root:not([data-theme="light"]) .theme-moon { display: block; }
+  }
+  .menu-btn { display: none; }
+
+  /* ============ HERO ============ */
+  .hero { position: relative; padding: 60px 0 40px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+    background: var(--milk-2); border: 1px solid var(--line); border-radius: 100px;
+    padding: 7px 15px 7px 8px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft);
+  }
+  .hero-badge b { background: var(--ink); color: var(--milk); border-radius: 100px; padding: 3px 10px; font-family: var(--display); font-weight: 700; font-size: 0.78rem; }
+  .hero h1 { font-size: clamp(2.7rem, 6.4vw, 4.6rem); }
+  .hero h1 .swirl { color: var(--berry); position: relative; white-space: nowrap; }
+  .hero-sub { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--ink-soft); margin-top: 22px; max-width: 30ch; }
+  .hero-cta { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 26px; margin-top: 34px; flex-wrap: wrap; }
+  .hero-meta div { display: flex; flex-direction: column; }
+  .hero-meta .n { font-family: var(--display); font-weight: 800; font-size: 1.7rem; color: var(--ink); letter-spacing: -0.02em; }
+  .hero-meta .l { font-size: 0.82rem; color: var(--ink-soft); }
+
+  /* --- the bowl --- */
+  .bowl-stage { position: relative; display: grid; place-items: center; min-height: 460px; }
+  .bowl-halo { position: absolute; width: 108%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--berry) 26%, transparent) 0%, transparent 62%);
+    filter: blur(6px); }
+  .bowl {
+    position: relative; width: min(420px, 82vw); aspect-ratio: 1; border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 26%, color-mix(in srgb, var(--berry) 60%, transparent) 0 9%, transparent 11%),
+      radial-gradient(circle at 70% 66%, color-mix(in srgb, var(--berry) 55%, transparent) 0 8%, transparent 10%),
+      radial-gradient(circle at 62% 30%, color-mix(in srgb, var(--honey) 60%, transparent) 0 6%, transparent 8%),
+      radial-gradient(120% 120% at 50% 20%, #fff 0%, #FBF3E6 55%, #F2E4CE 100%);
+    box-shadow: var(--shadow), inset 0 -20px 44px rgba(122,80,60,0.14), inset 0 8px 18px rgba(255,255,255,0.85);
+    overflow: hidden; animation: floaty 7s ease-in-out infinite;
+  }
+  .bowl::before { /* curd texture */
+    content: ""; position: absolute; inset: 6%;
+    border-radius: 50%;
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--curd) 0 42%, transparent 46%);
+    background-size: 40px 40px;
+    background-position: 0 0;
+    opacity: 0.9;
+    -webkit-mask: radial-gradient(circle at 50% 45%, #000 60%, transparent 74%);
+            mask: radial-gradient(circle at 50% 45%, #000 60%, transparent 74%);
+    mix-blend-mode: normal;
+  }
+  .bowl::after { /* berry swirl on top */
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(closest-side at 34% 38%, color-mix(in srgb, var(--berry) 80%, transparent) 0 22%, transparent 40%),
+      radial-gradient(closest-side at 66% 60%, color-mix(in srgb, var(--berry-deep) 70%, transparent) 0 16%, transparent 34%);
+    filter: blur(3px); opacity: 0.55; mix-blend-mode: multiply;
+  }
+  .bit { position: absolute; border-radius: 46% 54% 52% 48%; box-shadow: var(--shadow-sm); z-index: 3; }
+  .bit.berry { width: 40px; height: 40px; background: radial-gradient(circle at 34% 30%, #ff8fae, var(--berry) 70%); }
+  .bit.peach { width: 46px; height: 42px; background: radial-gradient(circle at 34% 30%, #ffd9a3, var(--honey) 75%); }
+  .bit.leaf  { width: 34px; height: 22px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #a7c96b, var(--leaf)); }
+  .bit.granola { width: 30px; height: 26px; border-radius: 40% 60% 55% 45%; background: linear-gradient(135deg,#d9a566,#a9743c); }
+  .float-a { animation: floaty 5.5s ease-in-out infinite; }
+  .float-b { animation: floaty 6.5s ease-in-out .4s infinite; }
+  .float-c { animation: floaty 7.5s ease-in-out .8s infinite; }
+  .spoon-tag {
+    position: absolute; right: -6px; bottom: 18%; z-index: 5;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 15px; box-shadow: var(--shadow-sm); text-align: left;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .spoon-tag .big { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--berry); line-height: 1; }
+  .spoon-tag .sml { font-size: 0.74rem; color: var(--ink-soft); }
+
+  @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+
+  .marquee { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); margin-top: 34px; overflow: hidden; background: var(--milk-2); }
+  .marquee-track { display: flex; gap: 42px; padding: 14px 0; white-space: nowrap; animation: scrollx 26s linear infinite; font-family: var(--display); font-weight: 700; color: var(--ink-soft); font-size: 0.98rem; }
+  .marquee-track span { display: inline-flex; align-items: center; gap: 42px; }
+  .marquee-track b { color: var(--berry); }
+  @keyframes scrollx { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+  /* ============ SECTION SHELL ============ */
+  section { position: relative; }
+  .band { padding: 96px 0; }
+  .sec-head { max-width: 62ch; margin-bottom: 46px; }
+  .sec-head h2 { font-size: clamp(2rem, 4.3vw, 3.1rem); margin-top: 14px; }
+  .sec-head p { color: var(--ink-soft); margin-top: 16px; font-size: 1.1rem; }
+
+  /* ============ PROMISE ============ */
+  .promise { text-align: center; }
+  .promise .sec-head { margin: 0 auto 12px; }
+  .promise-line { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.12; max-width: 20ch; margin: 0 auto; }
+  .promise-line em { font-style: normal; color: var(--berry); }
+  .strike { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); color: var(--ink-soft); }
+
+  /* ============ FLAVORS ============ */
+  .flavor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .flavor {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; overflow: hidden; position: relative;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+  }
+  .flavor:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+  .swatch { width: 100%; height: 128px; border-radius: 18px; position: relative; overflow: hidden; margin-bottom: 20px; }
+  .swatch .curds { position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.92) 0 40%, transparent 44%);
+    background-size: 26px 26px; opacity: 0.55; }
+  .swatch .dot { position: absolute; border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0,0,0,0.12); }
+  .flavor h3 { font-size: 1.32rem; }
+  .flavor .mix { color: var(--ink-soft); font-size: 0.92rem; margin-top: 6px; min-height: 42px; }
+  .macros { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .macro { font-family: var(--display); font-weight: 700; font-size: 0.78rem; padding: 6px 11px; border-radius: 100px; background: var(--milk-2); color: var(--ink); border: 1px solid var(--line-2); }
+  .macro.pro { background: color-mix(in srgb, var(--berry) 15%, var(--card)); color: var(--berry-deep); border-color: transparent; }
+  .flavor-note { text-align: center; margin-top: 30px; color: var(--ink-soft); font-size: 0.92rem; }
+
+  /* ============ HOW (dark grape band) ============ */
+  .how { background: var(--grape); color: var(--grape-ink); border-radius: 40px; margin: 0 24px; }
+  .how .wrap { max-width: calc(var(--maxw) - 0px); }
+  .how .eyebrow { color: var(--honey); }
+  .how .eyebrow::before { background: var(--honey); }
+  .how h2 { color: var(--grape-ink); }
+  .how .sec-head p { color: var(--grape-soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step { border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 26px 22px; background: rgba(255,255,255,0.03); }
+  .step .num { font-family: var(--display); font-weight: 800; font-size: 0.9rem; color: var(--honey); letter-spacing: 0.1em; }
+  .step h3 { color: var(--grape-ink); font-size: 1.24rem; margin: 14px 0 8px; }
+  .step p { color: var(--grape-soft); font-size: 0.94rem; }
+  .how-foot { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; color: var(--grape-soft); font-size: 0.95rem; }
+  .pill-tag { font-family: var(--display); font-weight: 700; font-size: 0.8rem; color: var(--grape); background: var(--honey); padding: 6px 13px; border-radius: 100px; }
+
+  /* ============ MACROS COMPARE ============ */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: center; }
+  .bars { display: flex; flex-direction: column; gap: 18px; }
+  .bar-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 16px; }
+  .bar-row .k { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+  .bar-track { height: 44px; background: var(--milk-2); border-radius: 12px; position: relative; overflow: hidden; border: 1px solid var(--line-2); }
+  .bar-fill { height: 100%; border-radius: 12px; display: flex; align-items: center; padding: 0 14px; font-family: var(--display); font-weight: 800; color: #fff; font-size: 0.95rem; width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .bar-fill.protein { background: linear-gradient(90deg, var(--berry), var(--berry-deep)); }
+  .bar-fill.sugar   { background: linear-gradient(90deg, var(--honey), #d98436); color: var(--ink); }
+  .bar-fill.cal     { background: linear-gradient(90deg, var(--leaf), #5e7d31); }
+  .why-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-sm); }
+  .why-card h3 { font-size: 1.5rem; }
+  .why-card ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .why-card li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-soft); }
+  .check { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--berry); color: #fff; display: grid; place-items: center; margin-top: 2px; }
+  .check svg { width: 13px; height: 13px; }
+
+  /* ============ FOUNDER ============ */
+  .founder { background: var(--milk-2); border-radius: 40px; margin: 0 24px; }
+  .founder-grid { display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: center; }
+  .founder-photo { aspect-ratio: 4/5; border-radius: 28px; background:
+      radial-gradient(circle at 40% 30%, var(--honey), transparent 55%),
+      radial-gradient(circle at 70% 75%, var(--berry), transparent 55%),
+      var(--grape);
+    position: relative; display: grid; place-items: center; box-shadow: var(--shadow); overflow: hidden; }
+  .founder-photo span { font-family: var(--display); font-weight: 700; color: rgba(255,255,255,0.85); font-size: 0.85rem; letter-spacing: 0.04em; text-align: center; padding: 10px; }
+  .founder blockquote { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.22; margin: 16px 0 0; }
+  .founder blockquote em { color: var(--berry); font-style: normal; }
+  .founder .sig { margin-top: 22px; font-family: var(--display); font-weight: 700; }
+  .founder .sig small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.85rem; letter-spacing: 0.02em; }
+
+  /* ============ DELIVERY ============ */
+  .delivery .sec-head { text-align: center; margin: 0 auto 40px; }
+  .cities { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 820px; margin: 0 auto; }
+  .city { font-family: var(--display); font-weight: 600; padding: 11px 20px; border-radius: 100px; border: 1.5px solid var(--line); font-size: 1rem; transition: all .16s; }
+  .city:hover { border-color: var(--berry); color: var(--berry); transform: translateY(-2px); }
+  .city.free { background: var(--berry); color: #fff; border-color: transparent; }
+  .delivery-note { text-align: center; color: var(--ink-soft); margin-top: 28px; }
+
+  /* ============ TESTIMONIALS ============ */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .quote { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); }
+  .stars { color: var(--honey); letter-spacing: 2px; font-size: 1rem; }
+  .quote p { margin-top: 12px; font-size: 1.02rem; }
+  .quote .who { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: #fff; font-size: 0.95rem; }
+  .quote .who b { font-family: var(--display); }
+  .quote .who small { display: block; color: var(--ink-soft); font-weight: 400; font-size: 0.82rem; }
+
+  /* ============ FAQ ============ */
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 44px; align-items: start; }
+  details.faq { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  details.faq summary { list-style: none; cursor: pointer; padding: 20px 0; font-family: var(--display); font-weight: 700; font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary .plus { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: transform .2s, background .2s, color .2s; }
+  details.faq[open] summary .plus { transform: rotate(45deg); background: var(--berry); color: #fff; border-color: transparent; }
+  details.faq .a { padding: 0 0 20px; color: var(--ink-soft); max-width: 60ch; }
+
+  /* ============ FINAL CTA ============ */
+  .final { background: var(--ink); color: var(--milk); border-radius: 40px; margin: 0 24px; overflow: hidden; position: relative; }
+  .final .curd-bg { position: absolute; inset: 0; opacity: 0.06;
+    background-image: radial-gradient(circle at 50% 50%, #fff 0 40%, transparent 44%); background-size: 34px 34px; }
+  .final-inner { position: relative; text-align: center; max-width: 640px; margin: 0 auto; }
+  .final h2 { color: var(--milk); font-size: clamp(2.1rem, 5vw, 3.3rem); }
+  .final p { color: color-mix(in srgb, var(--milk) 70%, transparent); margin-top: 16px; font-size: 1.12rem; }
+  .waitlist { display: flex; gap: 10px; margin: 30px auto 0; max-width: 460px; background: color-mix(in srgb, var(--milk) 12%, transparent); padding: 8px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.14); }
+  .waitlist input { flex: 1; background: transparent; border: none; color: var(--milk); font-size: 1rem; font-family: var(--body); padding: 0 18px; min-width: 0; }
+  .waitlist input::placeholder { color: color-mix(in srgb, var(--milk) 55%, transparent); }
+  .waitlist input:focus { outline: none; }
+  .final-ok { margin-top: 22px; font-family: var(--display); font-weight: 700; color: var(--honey); min-height: 24px; }
+  .final-fine { margin-top: 18px; font-size: 0.85rem; color: color-mix(in srgb, var(--milk) 55%, transparent); }
+
+  /* ============ FOOTER ============ */
+  footer { padding: 60px 0 40px; }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-start; }
+  .foot-brand { max-width: 280px; }
+  .foot-brand p { color: var(--ink-soft); margin-top: 14px; font-size: 0.94rem; }
+  .foot-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .foot-col h4 { font-family: var(--display); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); margin-bottom: 14px; }
+  .foot-col a { display: block; padding: 5px 0; color: var(--ink); font-size: 0.95rem; }
+  .foot-col a:hover { color: var(--berry); }
+  .foot-base { margin-top: 46px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--ink-soft); font-size: 0.85rem; }
+
+  /* ============ REVEAL ============ */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 940px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 10px; }
+    .bowl-stage { order: -1; min-height: 380px; margin-bottom: 10px; }
+    .flavor-grid, .quotes { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .why-grid, .faq-grid, .founder-grid { grid-template-columns: 1fr; gap: 30px; }
+    .founder-photo { max-width: 260px; }
+    .nav-links { display: none; }
+    .menu-btn { display: grid; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .band { padding: 68px 0; }
+    .flavor-grid, .quotes, .steps { grid-template-columns: 1fr; }
+    .how, .founder, .final { margin: 0 14px; border-radius: 30px; }
+    .hero-meta { gap: 18px; }
+    .waitlist { flex-direction: column; border-radius: 22px; background: transparent; border: none; padding: 0; }
+    .waitlist input { background: color-mix(in srgb, var(--milk) 12%, transparent); border: 1px solid rgba(255,255,255,0.14); border-radius: 100px; padding: 14px 18px; }
+    .foot-base { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark"></span>Cotty</a>
+    <div class="nav-links">
+      <a href="#flavors">Flavours</a>
+      <a href="#how">How it works</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a href="#waitlist" class="btn btn-primary" style="padding:11px 20px;">Get early access</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-badge"><b>New</b> Launching across the GTA</div>
+      <h1>Cottage cheese that tastes like <span class="swirl">dessert</span>, hits like a protein shake.</h1>
+      <p class="hero-sub">Real fruit, real crunch, real flavour — blended into high-protein curds you'll actually look forward to. Made fresh to your order.</p>
+      <div class="hero-cta">
+        <a href="#waitlist" class="btn btn-primary">Get early access
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#flavors" class="btn btn-ghost">See the flavours</a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="n">20g+</span><span class="l">protein per tub</span></div>
+        <div><span class="n">6</span><span class="l">crave-worthy flavours</span></div>
+        <div><span class="n">Free</span><span class="l">GTA delivery</span></div>
+      </div>
+    </div>
+
+    <div class="bowl-stage">
+      <div class="bowl-halo"></div>
+      <div class="bowl" role="img" aria-label="A bowl of cottage cheese swirled with berries, peach and granola"></div>
+      <div class="bit berry float-a" style="top:12%; left:8%;"></div>
+      <div class="bit peach float-b" style="top:4%; right:16%;"></div>
+      <div class="bit leaf float-c"  style="bottom:16%; left:2%;"></div>
+      <div class="bit granola float-b" style="bottom:6%; right:22%;"></div>
+      <div class="bit berry float-c" style="bottom:30%; right:2%; width:28px;height:28px;"></div>
+      <div class="spoon-tag">
+        <div class="big">5g</div>
+        <div class="sml">sugar, not 15</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>High protein <b>&bull;</b> Low sugar <b>&bull;</b> Real food inside <b>&bull;</b> Freshly made <b>&bull;</b> Pickup or free delivery <b>&bull;</b> Made in the GTA <b>&bull;</b></span>
+    <span>High protein <b>&bull;</b> Low sugar <b>&bull;</b> Real food inside <b>&bull;</b> Freshly made <b>&bull;</b> Pickup or free delivery <b>&bull;</b> Made in the GTA <b>&bull;</b></span>
+  </div>
+</div>
+
+<!-- ============ PROMISE ============ -->
+<section class="band promise">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;">
+      <span class="eyebrow" style="justify-content:center;">The whole idea</span>
+    </div>
+    <p class="promise-line reveal">Most cottage cheese is a <span class="strike">chore you choke down.</span> Ours is the <em>thing you reach for</em> — because we put the good stuff <em>inside.</em></p>
+  </div>
+</section>
+
+<!-- ============ FLAVORS ============ -->
+<section class="band" id="flavors" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The lineup</span>
+      <h2>Six flavours. Zero punishment.</h2>
+      <p>Each tub starts with thick, creamy, high-protein curds — then we fold in real fruit, crunch and mix-ins. Sweet or savoury, there's one for every craving.</p>
+    </div>
+    <div class="flavor-grid">
+      <!-- cards injected below -->
+      <article class="flavor reveal">
+        <div class="swatch" style="background:linear-gradient(135deg,#f7e6ec,#f2d6df);">
+          <div class="curds"></div>
+          <span class="dot" style="width:34px;height:34px;background:#E23E6B;top:20%;left:18%;"></span>
+          <span class="dot" style="width:22px;height:22px;background:#8f2350;top:52%;left:60%;"></span>
+          <span class="dot" style="width:18px;height:18px;background:#c94f74;top:30%;left:72%;"></span>
+        </div>
+        <h3>Very Berry Crunch</h3>
+        <p class="mix">Wild blueberries, raspberries &amp; toasted granola clusters.</p>
+        <div class="macros"><span class="macro pro">21g protein</span><span class="macro">150 cal</span><span class="macro">6g sugar</span></div>
+      </article>
+
+      <article class="flavor reveal">
+        <div class="swatch" style="background:linear-gradient(135deg,#fcefdc,#f8e0bd);">
+          <div class="curds"></div>
+          <span class="dot" style="width:34px;height:34px;background:#F0A24E;top:24%;left:22%;"></span>
+          <span class="dot" style="width:20px;height:20px;background:#d98436;top:55%;left:64%;"></span>
+          <span class="dot" style="width:16px;height:16px;background:#e9b972;top:34%;left:70%;"></span>
+        </div>
+        <h3>Peaches &amp; Honey</h3>
+        <p class="mix">Sun-ripe peach chunks with a real honeycomb drizzle.</p>
+        <div class="macros"><span class="macro pro">20g protein</span><span class="macro">160 cal</span><span class="macro">8g sugar</span></div>
+      </article>
+
+      <article class="flavor reveal">
+        <div class="swatch" style="background:linear-gradient(135deg,#efe7d3,#e3d6b6);">
+          <div class="curds"></div>
+          <span class="dot" style="width:30px;height:30px;background:#7FA046;top:22%;left:20%;"></span>
+          <span class="dot" style="width:20px;height:20px;background:#3E2038;top:54%;left:62%;"></span>
+          <span class="dot" style="width:16px;height:16px;background:#b98a4a;top:32%;left:72%;"></span>
+        </div>
+        <h3>Everything Bagel</h3>
+        <p class="mix">Savoury swap — chives, everything seasoning &amp; cracked pepper.</p>
+        <div class="macros"><span class="macro pro">22g protein</span><span class="macro">130 cal</span><span class="macro">2g sugar</span></div>
+      </article>
+
+      <article class="flavor reveal">
+        <div class="swatch" style="background:linear-gradient(135deg,#e9dccf,#d8c0ad);">
+          <div class="curds"></div>
+          <span class="dot" style="width:34px;height:34px;background:#7a4b2e;top:22%;left:20%;"></span>
+          <span class="dot" style="width:20px;height:20px;background:#3a2417;top:52%;left:62%;"></span>
+          <span class="dot" style="width:16px;height:16px;background:#a9743c;top:34%;left:72%;"></span>
+        </div>
+        <h3>Cocoa Hazelnut</h3>
+        <p class="mix">Dark cocoa swirl with roasted hazelnut crunch. Dessert, sorted.</p>
+        <div class="macros"><span class="macro pro">20g protein</span><span class="macro">175 cal</span><span class="macro">7g sugar</span></div>
+      </article>
+
+      <article class="flavor reveal">
+        <div class="swatch" style="background:linear-gradient(135deg,#fbe6e9,#f6cdd6);">
+          <div class="curds"></div>
+          <span class="dot" style="width:34px;height:34px;background:#ef6d8c;top:22%;left:20%;"></span>
+          <span class="dot" style="width:20px;height:20px;background:#c94f74;top:54%;left:62%;"></span>
+          <span class="dot" style="width:16px;height:16px;background:#e9b972;top:32%;left:72%;"></span>
+        </div>
+        <h3>Strawberry Cheesecake</h3>
+        <p class="mix">Strawberry ribbons with buttery graham crumble.</p>
+        <div class="macros"><span class="macro pro">21g protein</span><span class="macro">165 cal</span><span class="macro">7g sugar</span></div>
+      </article>
+
+      <article class="flavor reveal">
+        <div class="swatch" style="background:linear-gradient(135deg,#fce4d6,#f6c9a8);">
+          <div class="curds"></div>
+          <span class="dot" style="width:32px;height:32px;background:#F0742E;top:22%;left:20%;"></span>
+          <span class="dot" style="width:22px;height:22px;background:#7FA046;top:54%;left:62%;"></span>
+          <span class="dot" style="width:16px;height:16px;background:#e0532f;top:32%;left:72%;"></span>
+        </div>
+        <h3>Mango Chilli Lime</h3>
+        <p class="mix">Alphonso mango with a lime-chilli kick. Sweet-heat obsession.</p>
+        <div class="macros"><span class="macro pro">20g protein</span><span class="macro">155 cal</span><span class="macro">9g sugar</span></div>
+      </article>
+    </div>
+    <p class="flavor-note reveal">Flavours rotate with the seasons — and yes, you can request one. <a href="#waitlist" style="color:var(--berry);font-weight:600;">Tell us your dream tub &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="how band" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Made fresh, the day you order.</h2>
+      <p>We don't pile up tubs on a shelf hoping they sell. You order, then we shop and blend to exactly what's needed — so every spoon is as fresh as it gets.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">STEP 01</div><h3>Pick your flavours</h3><p>Build your box from the lineup — mix, match and stock the fridge.</p></div>
+      <div class="step reveal"><div class="num">STEP 02</div><h3>We make it fresh</h3><p>Once orders are in, we source the good stuff and blend your batch to order.</p></div>
+      <div class="step reveal"><div class="num">STEP 03</div><h3>Pickup or delivery</h3><p>Grab it at pickup or get it delivered free, anywhere across the GTA.</p></div>
+      <div class="step reveal"><div class="num">STEP 04</div><h3>We keep you posted</h3><p>Order confirmed, wait time set, and email updates every step to your door.</p></div>
+    </div>
+    <div class="how-foot reveal">
+      <span class="pill-tag">Fresh, never stockpiled</span>
+      Because it's made to demand, nothing sits around — and there's less waste, too.
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY / MACROS ============ -->
+<section class="band" id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <span class="eyebrow">The macros</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px;">Numbers that do the heavy lifting.</h2>
+      <p style="color:var(--ink-soft);margin-top:16px;max-width:44ch;">One tub of Cotty vs. a typical flavoured yogurt cup. Same craving, very different math.</p>
+      <div class="bars" style="margin-top:34px;">
+        <div class="bar-row"><span class="k">Protein</span><div class="bar-track"><div class="bar-fill protein" data-w="90%">21g</div></div></div>
+        <div class="bar-row"><span class="k">Sugar</span><div class="bar-track"><div class="bar-fill sugar" data-w="28%">6g</div></div></div>
+        <div class="bar-row"><span class="k">Calories</span><div class="bar-track"><div class="bar-fill cal" data-w="42%">150</div></div></div>
+      </div>
+      <p style="font-size:0.82rem;color:var(--ink-soft);margin-top:18px;">Illustrative averages across the lineup — full nutrition on every tub.</p>
+    </div>
+    <div class="why-card reveal">
+      <h3>Why it actually works</h3>
+      <ul>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg></span><span><b style="color:var(--ink)">Protein you'll feel.</b> 20g+ per tub keeps you full for hours, no shake required.</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg></span><span><b style="color:var(--ink)">Real food, not flavour dust.</b> Actual fruit and mix-ins — you can see them.</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg></span><span><b style="color:var(--ink)">Low sugar, big taste.</b> We sweeten with the fruit, not a sugar bomb.</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg></span><span><b style="color:var(--ink)">Made fresh.</b> Blended to your order, so texture and taste are at their peak.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER ============ -->
+<section class="founder band">
+  <div class="wrap founder-grid">
+    <div class="founder-photo reveal"><span>Founder photo<br>goes here</span></div>
+    <div class="reveal">
+      <span class="eyebrow">Why we started Cotty</span>
+      <blockquote>“I loved the macros but hated the taste. So I started mixing in the foods I actually craved — and <em>friends kept asking for more.</em> Cotty is that, in a tub.”</blockquote>
+      <div class="sig">— The founder, Cotty<small>Made in the GTA, for the GTA</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERY ============ -->
+<section class="band delivery" id="delivery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="justify-content:center;">Where we deliver</span>
+      <h2>Free delivery, all across the GTA.</h2>
+      <p>Prefer to grab it yourself? Pickup's on the table too. Delivery is on us — for now.</p>
+    </div>
+    <div class="cities reveal">
+      <span class="city free">Free delivery &bull; GTA</span>
+      <span class="city">Mississauga</span>
+      <span class="city">Oakville</span>
+      <span class="city">Vaughan</span>
+      <span class="city">Burlington</span>
+      <span class="city">Toronto</span>
+      <span class="city">Brampton</span>
+      <span class="city">Markham</span>
+      <span class="city">Etobicoke</span>
+      <span class="city">Milton</span>
+      <span class="city">Richmond Hill</span>
+    </div>
+    <p class="delivery-note reveal">Not sure if we reach you? Pop your postal code in at checkout and we'll tell you on the spot.</p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="band" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Early tasters</span>
+      <h2>People came for the macros. They stayed for the flavour.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>“I have genuinely never finished a tub of cottage cheese in my life. The Cocoa Hazelnut is gone in a day.”</p>
+        <div class="who"><span class="avatar" style="background:var(--berry);">A</span><div><b>Aisha K.</b><small>Mississauga</small></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>“Everything Bagel on toast, 22g of protein, done. This replaced my sad desk lunch entirely.”</p>
+        <div class="who"><span class="avatar" style="background:var(--grape);">M</span><div><b>Marcus D.</b><small>Vaughan</small></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>“Ordered Friday, delivered fresh Saturday with updates the whole way. Felt weirdly premium.”</p>
+        <div class="who"><span class="avatar" style="background:var(--honey);color:var(--ink);">P</span><div><b>Priya S.</b><small>Oakville</small></div></div>
+      </div>
+    </div>
+    <p class="flavor-note reveal">Illustrative reviews shown while we gather real ones from our first customers.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band" id="faq" style="padding-top:0;">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px;">Questions, answered.</h2>
+      <p style="color:var(--ink-soft);margin-top:16px;">Still curious? Reach us any time at <a href="#" style="color:var(--berry);font-weight:600;">hello@cotty.ca</a>.</p>
+    </div>
+    <div>
+      <details class="faq" open><summary>How fresh is it, really? <span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Very. We blend your tubs after you order rather than stocking a shelf, so what you get was made for you — usually within a day or two of ordering.</div></details>
+      <details class="faq"><summary>How do I pay? <span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Whatever's easiest — credit/debit card online, Interac e-Transfer, or simply pay when you pick up or receive your order.</div></details>
+      <details class="faq"><summary>Pickup or delivery? <span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Both. Choose delivery — free anywhere in the GTA right now — or pick a pickup slot at checkout. You'll get an estimated time either way.</div></details>
+      <details class="faq"><summary>What's the wait time? <span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Because everything's made to order, we'll show your estimated ready/delivery window the moment you order, then email you as your batch moves through prep and out for delivery.</div></details>
+      <details class="faq"><summary>How long does it keep? <span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Keep it refrigerated and enjoy within the best-by date printed on each tub. Full storage and allergen info travels with every order.</div></details>
+      <details class="faq"><summary>Is there a minimum order? <span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">We'll confirm details at launch, but we're keeping it low so you can try a couple of flavours without committing to a fridge full.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final band" id="waitlist">
+  <div class="curd-bg" aria-hidden="true"></div>
+  <div class="wrap final-inner">
+    <span class="eyebrow" style="justify-content:center;color:var(--honey);">Be first in line</span>
+    <h2>Get early access to Cotty.</h2>
+    <p>Join the waitlist and you'll be first to order when we launch across the GTA — plus a little something for our founding tasters.</p>
+    <form class="waitlist" id="waitlistForm" novalidate>
+      <input type="email" id="waitlistEmail" placeholder="you@email.com" aria-label="Email address" required>
+      <button type="submit" class="btn btn-primary">Notify me</button>
+    </form>
+    <div class="final-ok" id="waitlistMsg" role="status"></div>
+    <p class="final-fine">No spam, ever. Just a heads-up when the first tubs are ready.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="brand-mark"></span>Cotty</a>
+        <p>Cottage cheese, but crave-worthy. High-protein curds with real food inside — made fresh in the GTA.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Shop</h4>
+          <a href="#flavors">Flavours</a>
+          <a href="#how">How it works</a>
+          <a href="#delivery">Delivery area</a>
+          <a href="#waitlist">Get early access</a>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <a href="#why">Our promise</a>
+          <a href="#faq">FAQ</a>
+          <a href="#">Contact</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; <span id="year"></span> Cotty. Made in the Greater Toronto Area.</span>
+      <span>Preview mock &bull; branding &amp; copy are illustrative</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+
+    // Theme toggle
+    var themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', function () {
+      var isDark = getComputedStyle(root).getPropertyValue('--milk').trim().toLowerCase().indexOf('#18') === 0
+        || root.getAttribute('data-theme') === 'dark';
+      var current = root.getAttribute('data-theme');
+      if (!current) {
+        current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Mobile menu -> smooth jump to sections list (simple: reveal nav links inline)
+    var menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', function () {
+      document.querySelector('#flavors').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Year
+    document.getElementById('year').textContent = '2026';
+
+    // Waitlist
+    var form = document.getElementById('waitlistForm');
+    var msg = document.getElementById('waitlistMsg');
+    var email = document.getElementById('waitlistEmail');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = email.value.trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (!ok) { msg.style.color = 'var(--berry)'; msg.textContent = 'Hmm, that email looks off — mind checking it?'; return; }
+      msg.style.color = 'var(--honey)';
+      msg.textContent = "You're on the list — we'll be in touch. 🥄";
+      email.value = '';
+    });
+
+    // Reveal on scroll
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.14 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // Animate macro bars when visible
+    var bars = document.querySelectorAll('.bar-fill');
+    if ('IntersectionObserver' in window && !reduce) {
+      var bo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.style.width = en.target.getAttribute('data-w'); bo.unobserve(en.target); }
+        });
+      }, { threshold: 0.4 });
+      bars.forEach(function (b) { bo.observe(b); });
+    } else {
+      bars.forEach(function (b) { b.style.width = b.getAttribute('data-w'); });
+    }
+  })();
+</script>
+
+</body>
+</html>
